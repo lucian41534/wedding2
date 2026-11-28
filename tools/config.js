@@ -140,6 +140,6 @@ window.WEDDING = {
   closingTag: 'One day.<br>One promise.<br>Forever.',
   ft: '10',     // 확정: 포토부스 (사진 closing[0] = 25 + 흐르는 띠)
   intro: '4',   // 확정: 셔터
-  introPhotos: ['2.jpg', '6.jpg', '22.jpg', '29.jpg'],   // 셔터 인트로 사진 (차례대로)
+  introPhotos: ['6.jpg', '22.jpg', '29.jpg', '36.jpg'],   // 셔터 인트로 사진 (차례대로)
   introMs: 2600
 };
