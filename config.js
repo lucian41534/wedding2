@@ -140,7 +140,7 @@ window.WEDDING = {
   symbolMs: 2400,
   closingTag: 'One day.<br>One promise.<br>Forever.',
   ft: '10',     // 확정: 포토부스 (사진 closing[0] = 25 + 흐르는 띠)
-  intro: '4',   // 확정: 셔터
+  intro: '12',  // 확정: WE / ARE / GETTING / MARRIED → JUN ♥ YUNJI (분홍 하트가 떨어짐)
   introPhotos: ['6.jpg', '22.jpg', '29.jpg', '36.jpg'],   // 셔터 인트로 사진 (차례대로)
   introMs: 2600
 };
