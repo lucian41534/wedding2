@@ -75,4 +75,4 @@ fs.writeFileSync(path.join(OUT, 'images', '.gitkeep'), '');
 console.log('done · index.html (확정본)');
 
 // 시안 (시안/ 폴더 한 곳에만)
-// require('./gen-sections.js')({ OUT });   // 시안이 필요할 때만 켜기 (시안/ 폴더)
+require('./gen-sections.js')({ OUT });   // 시안이 필요할 때만 켜기 (시안/ 폴더)

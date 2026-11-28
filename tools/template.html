@@ -1308,6 +1308,45 @@
       rotate: -4deg; box-shadow: 0 10px 24px rgba(0,0,0,.35); pointer-events: none; }
     body[data-ft="10"] .bb-frame .ft-tk span { display: inline-block; white-space: nowrap; font-family: var(--f-display); font-size: 26px; line-height: 1; text-transform: uppercase; animation: marq 14s linear infinite; }
 
+
+    /* ═══ Gallery 2차 시안 10~16 ═══ */
+    /* 10 · 두 줄 엇갈림 (오른쪽 줄이 내려옴) */
+    [data-gal="10"] .gallery { grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 18%; }
+    [data-gal="10"] .gcell { aspect-ratio: 3 / 4; border-radius: 10px; }
+    [data-gal="10"] .g1, [data-gal="10"] .g3 { translate: 0 calc(38% + (1 - var(--sp, 1)) * var(--gy, 80px)) !important; }
+    /* 11 · 큰 원 하나 + 작은 사각 셋 */
+    [data-gal="11"] .gallery { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    [data-gal="11"] .g0 { grid-column: 1 / -1; aspect-ratio: 1; border-radius: 50%; width: 86%; justify-self: center; margin-bottom: 6px; }
+    [data-gal="11"] .gcell:not(.g0) { aspect-ratio: 1; border-radius: 6px; }
+    [data-gal="11"] .g0 .gnum { left: 50%; translate: -50% 0; bottom: 14%; }
+    /* 12 · 흰 테두리 인화지가 겹쳐 흩어진 콜라주 (검정 바탕) */
+    [data-gal="12"] .gallery-sec { background: var(--ink); }
+    [data-gal="12"] .gallery-sec .head p { color: var(--on-ink) !important; }
+    [data-gal="12"] .gallery { display: block; position: relative; height: 150vw; max-height: 820px; }
+    [data-gal="12"] .gcell { position: absolute; width: 58%; aspect-ratio: 4 / 5; border: 7px solid #FBFAF7; box-shadow: 0 18px 36px rgba(0,0,0,.5); overflow: hidden; }
+    [data-gal="12"] .g0 { left: 2%; top: 0; rotate: -6deg; z-index: 1; } [data-gal="12"] .g1 { right: 2%; top: 14%; rotate: 5deg; z-index: 2; }
+    [data-gal="12"] .g2 { left: 6%; top: 44%; rotate: 3deg; z-index: 3; } [data-gal="12"] .g3 { right: 4%; top: 58%; rotate: -4deg; z-index: 4; }
+    /* 13 · 내려가면 사진이 옆으로 흘러감 (섹션 고정) */
+    [data-gal="13"] .gallery-sec { height: 300vh; padding-top: 0; padding-bottom: 0; }
+    [data-gal="13"] .gal-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    [data-gal="13"] .gallery { display: flex; gap: 12px; width: max-content; will-change: transform; }
+    [data-gal="13"] .gcell { width: min(72vw, 400px); aspect-ratio: 3 / 4; flex: none; translate: none !important; border-radius: 4px; }
+    [data-gal="13"] .gcell .gnum { font-size: 11px; }
+    /* 14 · 한 장씩 크게 + 사이에 번호 · 줄 */
+    [data-gal="14"] .gallery { display: block; padding: 0 8px; }
+    [data-gal="14"] .gcell { aspect-ratio: 3 / 2; margin-bottom: 44px; overflow: visible; background: none; }
+    [data-gal="14"] .gcell img { border-radius: 2px; }
+    [data-gal="14"] .gcell .gnum { left: 0; right: 0; bottom: -28px; display: flex; justify-content: space-between; color: var(--ink); text-shadow: none; border-top: 1px solid var(--line); padding-top: 8px; }
+    [data-gal="14"] .g1, [data-gal="14"] .g3 { aspect-ratio: 4 / 5; width: 78%; margin-left: auto; }
+    /* 15 · 버밀리언 매트 액자 2×2 */
+    [data-gal="15"] .gallery { grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; background: var(--acc, #EC4A26); }
+    [data-gal="15"] .gcell { aspect-ratio: 4 / 5; border: 10px solid #FBFAF7; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1), 0 8px 16px rgba(80,16,0,.35); }
+    /* 16 · 아치 창 */
+    [data-gal="16"] .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+    [data-gal="16"] .gcell { aspect-ratio: 3 / 4.4; border-radius: 999px 999px 4px 4px; }
+    [data-gal="16"] .g1, [data-gal="16"] .g2 { border-radius: 4px 4px 999px 999px; }
+    [data-gal="16"] .gcell .gnum { left: 50%; translate: -50% 0; }
+
     /* ═══ 오시는 길 버튼 시안 (data-fab) ═══ */
     .float-nav { display: flex; align-items: center; gap: 8px; }
     .float-nav .fn-ring, .float-nav .fn-ic, .float-nav .fn-stamp, .float-nav .fn-venue, .float-nav .fn-arrow { display: none; }
@@ -2522,6 +2561,18 @@
         var b = $('.copy-btn', r); b.dataset.copy = c.bank + ' ' + c.account.replace(/\D/g, ''); b.dataset.copyMsg = '계좌번호가 복사되었습니다';
         al.appendChild(r);
       });
+      if (B.gal === '13') {
+        var gsec = $('#gallerySec'), pin = document.createElement('div'); pin.className = 'gal-pin';
+        while (gsec.firstChild) pin.appendChild(gsec.firstChild);
+        gsec.appendChild(pin);
+        var galEl = $('#gallery');
+        var galMove = function () {
+          var r = gsec.getBoundingClientRect(), q = Math.min(Math.max(-r.top / Math.max(1, r.height - innerHeight), 0), 1);
+          var over = galEl.scrollWidth - pin.clientWidth + 20;
+          galEl.style.transform = 'translate3d(' + (-q * Math.max(0, over)).toFixed(1) + 'px,0,0)';
+        };
+        window.addEventListener('scroll', galMove, { passive: true }); window.addEventListener('resize', galMove); galMove();
+      }
       var ghp = $('#gallerySec .head p'); if (ghp) ghp.dataset.count = pad((W.photos.gallery || []).length) + ' PHOTOS';
       if (B.gh === '7') { var gh2 = $('#gallerySec .head h2'); if (gh2) gh2.innerHTML = '<span class="gh-track">' + new Array(13).join('Gallery ✺ ') + '</span>'; }
       if (B.lh === 'sticker') {
