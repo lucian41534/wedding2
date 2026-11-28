@@ -118,7 +118,7 @@ window.WEDDING = {
   gh: '3',      // 확정: Gallery 제목 = 한글 문장
   lh: 'sticker',   // 확정: Location · Contact 제목 = 버밀리언 스티커
   sa: '3',      // 확정: 스티커 등장 = 매달린 태그
-  si: '1',      // 매달린 뒤 계속 움직임 (시안/스티커루프.html)
+  si: '5',      // 확정: 핀과 실에 매달려 흔들림
   con: '8',     // 확정: 봉투 종이 칩
   fab: '7',     // 확정: 티켓 (오시는 길)
   badge: '3',   // 확정: 버밀리언
@@ -139,6 +139,7 @@ window.WEDDING = {
   symbolMs: 2400,
   closingTag: 'One day.<br>One promise.<br>Forever.',
   ft: '10',     // 확정: 포토부스 (사진 closing[0] = 25 + 흐르는 띠)
-  intro: '1',   // 인트로 시안 (시안/인트로.html)
+  intro: '4',   // 확정: 셔터
+  introPhotos: ['2.jpg', '6.jpg', '22.jpg', '29.jpg'],   // 셔터 인트로 사진 (차례대로)
   introMs: 2600
 };
