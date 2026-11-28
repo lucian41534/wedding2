@@ -56,7 +56,7 @@ window.WEDDING = {
     couple: '5.jpg',                  // Our day 큰 사진
     detail: '23.jpg',
     invitePhoto: '2.jpg',            // Invitation 11·12번 시안의 사진                 // Our day 아래 겹치는 사진 (배지 옆)
-    closing: ['43.jpg', '39.jpg'],    // 마지막 빌보드 좌/우
+    closing: ['25.jpg', '39.jpg'],    // 마지막 빌보드 좌/우
     // 갤러리: 아래 사진들이 galleryCells 칸 안에서 차례로 팝아웃 → 팝인 (순서대로 순환)
     gallery: [
       '2.jpg', '20.jpg', '6.jpg', '42.jpg', '12.jpg', '22.jpg', '8.jpg', '13.jpg',
@@ -117,7 +117,8 @@ window.WEDDING = {
   locTone: 'night',   // 확정: 4안 색 (검정 섹션 · 어두운 지도 · 빛나는 핀)
   gh: '3',      // 확정: Gallery 제목 = 한글 문장
   lh: 'sticker',   // 확정: Location · Contact 제목 = 버밀리언 스티커
-  sa: '1',      // 스티커 등장 애니메이션 (시안/스티커애니.html)
+  sa: '3',      // 확정: 스티커 등장 = 매달린 태그
+  si: '1',      // 매달린 뒤 계속 움직임 (시안/스티커루프.html)
   con: '8',     // 확정: 봉투 종이 칩
   fab: '7',     // 확정: 티켓 (오시는 길)
   badge: '3',   // 확정: 버밀리언
@@ -137,7 +138,7 @@ window.WEDDING = {
   closingStamp: 'assets/logo/doodle-stamp.png',   // 마지막 빌보드 모서리 스탬프 (끄려면 '')
   symbolMs: 2400,
   closingTag: 'One day.<br>One promise.<br>Forever.',
-  ft: '1',      // 푸터(마지막 칸) 시안 (시안/푸터.html)
+  ft: '10',     // 확정: 포토부스 (사진 closing[0] = 25 + 흐르는 띠)
   intro: '1',   // 인트로 시안 (시안/인트로.html)
   introMs: 2600
 };

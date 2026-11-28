@@ -18,29 +18,16 @@ const SETS = {
     ['11', 'Film Leader', '흑백 필름 카운트다운 3 · 2 · 1 → A film by JUN & YUNJI.'],
     ['12', 'Word Flash', 'WE / ARE / GETTING / MARRIED 가 화면을 꽉 채우며 빠르게 바뀜.']
   ]},
-  '푸터': { key: 'ft', anchor: '', note: '마지막 칸(사진 · 문구 · 링크 복사). 화면은 페이지 맨 아래에서 시작합니다.', L: [
-    ['1', 'Billboard', '지금: 사진 두 장 사이 JUN / YUNJI + One day. One promise. Forever. 큰 글씨.'],
-    ['2', 'Thank You', '작은 버밀리언 THANK YOU 스티커 + 함께해 주셔서 고맙습니다.'],
-    ['3', 'One Photo', '사진 한 장을 꽉 채우고 그 위에 마무리 문구.'],
-    ['4', 'Polaroids', '기울어진 폴라로이드 두 장 + 명조 문구.'],
-    ['5', 'See You There', '버밀리언 바탕 SEE YOU THERE + 날짜 · 시간.'],
-    ['6', 'Credits', '영화 크레딧처럼 Groom · Bride · Date · Venue → The end (스크롤하면 올라옴).'],
-    ['7', 'Stamp', '손그림 스탬프 + 감사합니다 + with love.'],
-    ['8', 'Ticker', '버밀리언 띠에 THANK YOU ✺ SEE YOU ON 2027.10.16 이 흐름.'],
-    ['9', 'Ticket Stub', '절취선 있는 입장권 꼬리표 (ADMIT TWO · 날짜 · 시간 · 장소).'],
-    ['10', 'Photo Booth', '흰 테두리 포토부스 스트립에 사진 두 장 + 이름.']
-  ]},
-  '스티커애니': { key: 'sa', anchor: 'location', note: 'Location · Contact 제목 스티커가 화면에 들어올 때의 움직임. 각 화면을 살짝 위로 올렸다 내리면 Contact 스티커도 볼 수 있습니다.', L: [
-    ['1', 'Slap', '크게 날아와 탁 붙으며 튕김.'],
-    ['2', 'Smooth On', '손으로 문질러 붙이듯 왼쪽부터 드러나며 들뜬 끝이 눌림.'],
-    ['3', 'Hanging Tag', '왼쪽 위를 축으로 매달린 태그처럼 흔들리다 멈춤.'],
-    ['4', 'Drop & Press', '위에서 떨어져 꾹 눌리며 그림자가 줄어듦.'],
-    ['5', 'Slide In', '옆에서 미끄러져 들어와 기울어진 채 걸림.'],
-    ['6', 'Scroll Turn', '스크롤하는 만큼 천천히 돌아가고 밀림.'],
-    ['7', 'Breeze', '톡 붙은 뒤 바람에 살랑이듯 계속 흔들림.'],
-    ['8', 'Flip Down', '위쪽을 축으로 넘어오며 붙음.'],
-    ['9', 'Jelly', '말랑하게 눌렸다 늘어나며 자리 잡음.'],
-    ['10', 'Glint', '붙은 뒤 광택이 반짝 지나감 (몇 초마다).']
+  '스티커루프': { key: 'si', anchor: 'location', note: '매달린 태그(3안)로 붙은 뒤 계속 이어지는 움직임. 4 · 9 는 스크롤해야 움직입니다. 아래로 내리면 Contact 스티커도 같습니다.', L: [
+    ['1', 'Still', '매달린 뒤 그대로 멈춤 (지금).'],
+    ['2', 'Pendulum', '진자처럼 천천히 계속 흔들림.'],
+    ['3', 'Gust', '가만히 있다가 몇 초마다 바람이 훅 불어 크게 흔들림.'],
+    ['4', 'Scroll Spring', '스크롤할 때마다 그 속도만큼 흔들렸다가 스프링처럼 멈춤.'],
+    ['5', 'Pin & String', '흰 핀과 실에 매달려 흔들림.'],
+    ['6', 'Sway + Glint', '흔들리면서 몇 초마다 광택이 반짝.'],
+    ['7', 'Peel', '오른쪽 아래 모서리가 들렸다가 다시 붙음.'],
+    ['8', 'Bob', '고무줄에 매달린 듯 위아래로 통통.'],
+    ['9', 'Scroll Tilt', '스크롤 방향으로 기울었다가 천천히 되돌아옴.']
   ]}
 };
 
@@ -72,8 +59,20 @@ module.exports = function ({ OUT }) {
     <iframe src="${src(n)}" title="${t}" loading="lazy"></iframe>
     <h2>${n} · ${t}</h2>
     <p>${mood}</p>
-    <a href="${src(n)}" target="_blank">새 창으로 열기 →</a> &nbsp; <button type="button" onclick="this.parentNode.querySelector('iframe').contentWindow.location.reload()">다시 보기</button>
+    <a href="${src(n)}" target="_blank">새 창으로 열기 →</a> &nbsp; <button type="button" class="rp">다시 보기</button>
   </article>`).join('')}
-</main></body></html>`);
+</main>
+<script>
+  // 다시 보기: 주소에 시각을 붙여 새로 불러옴 (내 컴퓨터에서 파일로 열었을 때도 동작)
+  document.querySelectorAll('.rp').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.closest('article').querySelector('iframe');
+      var u = f.getAttribute('src').replace(/([?&])r=\\d+&?/, '$1').replace(/[?&]$/, '');
+      var hash = '', k = u.indexOf('#'); if (k > -1) { hash = u.slice(k); u = u.slice(0, k); }
+      f.setAttribute('src', u + (u.indexOf('?') > -1 ? '&' : '?') + 'r=' + Date.now() + hash);
+    });
+  });
+</script>
+</body></html>`);
   });
 };

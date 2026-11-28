@@ -1273,6 +1273,49 @@
     body[data-ft="10"] .bb-stamp { right: -40px; top: -30px; width: 80px; }
     body[data-ft="10"] .bb-tag { font-family: var(--f-kr) !important; font-size: 17px; text-transform: none; color: var(--on-ink) !important; margin-top: 40px; line-height: 1.7; }
 
+
+    /* ═══ 매달린 스티커가 계속 움직이는 시안 (data-si · 매달린 태그 3안 이후) ═══ */
+    body[data-sa="3"] .stk { transform-origin: 8% 0; }
+    /* 2 · 진자처럼 천천히 */
+    body[data-si="2"] .stk.on { animation: stkSwing 1.6s ease-out forwards, stkSway 4.2s ease-in-out 1.6s infinite; }
+    @keyframes stkSway { 0%, 100% { transform: rotate(var(--r)); } 50% { transform: rotate(calc(var(--r) + 4deg)); } }
+    /* 3 · 가끔 바람이 훅 */
+    body[data-si="3"] .stk.on { animation: stkSwing 1.6s ease-out forwards, stkGust 6s ease-in-out 2s infinite; }
+    @keyframes stkGust { 0%, 62%, 100% { transform: rotate(var(--r)); } 70% { transform: rotate(calc(var(--r) + 12deg)); } 78% { transform: rotate(calc(var(--r) - 5deg)); } 86% { transform: rotate(calc(var(--r) + 3deg)); } 93% { transform: rotate(calc(var(--r) - 1deg)); } }
+    /* 4 · 스크롤 속도에 반응해 흔들림 (스프링) */
+    body[data-si="4"] .stk.done { animation: none; transform: rotate(calc(var(--r) + var(--sw, 0deg))); }
+    /* 5 · 실 + 핀에 매달려 흔들림 */
+    body[data-si="5"] #location > .head, body[data-si="5"] #contact > .head { padding-top: 26px !important; overflow: visible; }
+    body[data-si="5"] .stk { overflow: visible; }
+    body[data-si="5"] .stk::before { content: ''; position: absolute; left: 12%; bottom: 100%; width: 1.5px; height: 24px; background: rgba(255,255,255,.7); }
+    body[data-si="5"] .stk::after { content: ''; position: absolute; left: calc(12% - 3px); bottom: calc(100% + 22px); width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+    body[data-si="5"] .stk { transform-origin: 12% -24px; }
+    body[data-si="5"] .stk.on { animation: stkSwing 1.6s ease-out forwards, stkSway 3.4s ease-in-out 1.6s infinite; }
+    /* 6 · 흔들림 + 광택 */
+    body[data-si="6"] .stk { overflow: hidden; }
+    body[data-si="6"] .stk.on { animation: stkSwing 1.6s ease-out forwards, stkSway 4.2s ease-in-out 1.6s infinite; }
+    body[data-si="6"] .stk::after { content: ''; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%; rotate: 20deg; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }
+    body[data-si="6"] .stk.on::after { animation: stkGlint 3.4s ease-in-out 2s infinite; }
+    /* 7 · 모서리가 들렸다 붙음 */
+    body[data-si="7"] .stk { overflow: visible; }
+    body[data-si="7"] .stk::after { content: ''; position: absolute; right: 0; bottom: 0; width: 0; height: 0; background: linear-gradient(135deg, rgba(0,0,0,.25) 45%, #F2D2C6 50%); box-shadow: -2px -2px 4px rgba(0,0,0,.15); }
+    body[data-si="7"] .stk.on::after { animation: stkPeel 4s ease-in-out 2s infinite; }
+    @keyframes stkPeel { 0%, 55%, 100% { width: 0; height: 0; } 70%, 82% { width: 16px; height: 16px; } }
+    /* 8 · 고무줄에 매달린 듯 통통 */
+    body[data-si="8"] .stk.on { animation: stkSwing 1.6s ease-out forwards, stkBob 2.6s cubic-bezier(.45,0,.55,1) 1.6s infinite; }
+    @keyframes stkBob { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(5px) rotate(calc(var(--r) + 1.5deg)); } }
+    /* 9 · 스크롤 방향 따라 기울고 천천히 되돌아옴 */
+    body[data-si="9"] .stk.done { animation: none; transform: rotate(calc(var(--r) + var(--sw, 0deg))) translateY(calc(var(--sw, 0deg) / 1deg * .6px)); }
+    @media (prefers-reduced-motion: reduce) { .stk.on { animation: none !important; } }
+
+    /* ═══ 푸터 10 포토부스: 25번 한 장(두 컷) + 위로 흐르는 띠 ═══ */
+    body[data-ft="10"] .bb-frame > .ph:last-of-type { display: none; }
+    body[data-ft="10"] .bb-frame > .ph:first-of-type { aspect-ratio: 750 / 1334; }
+    body[data-ft="10"] .bb-frame { overflow: visible; }
+    body[data-ft="10"] .bb-frame .ft-tk { position: absolute; z-index: 5; left: -40%; right: -40%; top: 47%; overflow: hidden; padding: 9px 0; background: var(--acc, #EC4A26); color: var(--ink);
+      rotate: 6deg; box-shadow: 0 10px 24px rgba(0,0,0,.35); pointer-events: none; }
+    body[data-ft="10"] .bb-frame .ft-tk span { display: inline-block; white-space: nowrap; font-family: var(--f-display); font-size: 26px; line-height: 1; text-transform: uppercase; animation: marq 14s linear infinite; }
+
     /* ═══ 오시는 길 버튼 시안 (data-fab) ═══ */
     .float-nav { display: flex; align-items: center; gap: 8px; }
     .float-nav .fn-ring, .float-nav .fn-ic, .float-nav .fn-stamp, .float-nav .fn-venue, .float-nav .fn-arrow { display: none; }
@@ -2078,7 +2121,7 @@
         document.head.appendChild(ln); setF();
       }
     })();
-    ['typo', 'invite', 'logo', 'gal', 'loc', 'con', 'fab', 'badge', 'locTone', 'lh', 'gh', 'sa', 'intro', 'ft'].forEach(function (k) { if (Q.has(k)) W[k] = Q.get(k); });
+    ['typo', 'invite', 'logo', 'gal', 'loc', 'con', 'fab', 'badge', 'locTone', 'lh', 'gh', 'sa', 'intro', 'ft', 'si'].forEach(function (k) { if (Q.has(k)) W[k] = Q.get(k); });
     document.body.dataset.invite = W.invite || '1';
     document.body.dataset.gal = W.gal || '1';
     document.body.dataset.loc = W.loc || '0';
@@ -2090,6 +2133,7 @@
     document.body.dataset.gh = W.gh || '1';
     document.body.dataset.sa = W.sa || '1';
     document.body.dataset.ft = W.ft || '1';
+    document.body.dataset.si = W.si || '1';
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
     var pad = function (n) { return String(n).padStart(2, '0'); };
@@ -2495,6 +2539,19 @@
           // 스티커 자체는 화면 밖에서 출발하기도 하므로 제목 줄(.head)이 보이는지로 판단
           var sio = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.querySelector('h2').classList.add('on'); sio.unobserve(e.target); } }); }, { threshold: 0.6 });
           stks.forEach(function (h) { sio.observe(h.parentNode); });
+          stks.forEach(function (h) { h.addEventListener('animationend', function (e) { if (e.animationName === 'stkSwing') h.classList.add('done'); }); });
+          if (B.si === '4' || B.si === '9') (function () {
+            var ang = 0, vel = 0, lastY = scrollY, run = false;
+            function step() {
+              var dy = scrollY - lastY; lastY = scrollY;
+              vel += (B.si === '4' ? Math.abs(dy) * (Math.random() < .5 ? -1 : 1) : dy) * 0.06;
+              vel += -ang * 0.08; vel *= 0.9; ang += vel;
+              ang = Math.max(-28, Math.min(28, ang));
+              stks.forEach(function (h) { h.style.setProperty('--sw', ang.toFixed(2) + 'deg'); });
+              if (Math.abs(ang) > 0.05 || Math.abs(vel) > 0.05 || dy) requestAnimationFrame(step); else run = false;
+            }
+            window.addEventListener('scroll', function () { if (!run) { run = true; requestAnimationFrame(step); } }, { passive: true });
+          })();
         } else stks.forEach(function (h) { h.classList.add('on'); });
       }
       // 푸터 시안 내용
@@ -2511,6 +2568,11 @@
           '9': '<div class="tk"><div><span class="k">Admit two</span><b class="an">' + dd + '</b><span class="m">' + tm + ' · ' + esc(W.venue.name) + ' B1</span></div><div><span class="v an">' + G + '&amp;' + Bn + '</span></div></div>'
         };
         fx.innerHTML = H[B.ft] || '';
+        if (B.ft === '10') {
+          var fr = $('.bb-frame'), tk = document.createElement('div'); tk.className = 'ft-tk'; tk.setAttribute('aria-hidden', 'true');
+          tk.innerHTML = '<span>' + new Array(7).join('Thank you ✺ See you on ' + dd + ' ✺ ') + '</span>';
+          if (fr) fr.appendChild(tk);
+        }
       })();
       var lmt = $('.lm-time'); if (lmt) lmt.textContent = pad(W.date.hour) + ':' + pad(W.date.minute);
       ps.forEach(function (x, i) {
