@@ -58,7 +58,11 @@ let latestHtml = '';
 
 // 사이트 루트(yoonjijun.life) = 확정 시안. 주소가 바뀌지 않도록 리다이렉트 대신 루트에 직접 생성
 // 경로만 루트 기준으로 보정: 로고 assets/logo/, 견본 assets/sample/, 실제 사진 images/
-fs.writeFileSync(path.join(OUT, 'index.html'), latestHtml.split('../assets/').join('assets/'));
+// 배포마다 config.js · logos.js 주소에 버전을 붙여, 브라우저 캐시(10분) 때문에 예전 설정이 섞이지 않게 함
+const VER = Date.now().toString(36);
+fs.writeFileSync(path.join(OUT, 'index.html'), latestHtml.split('../assets/').join('assets/')
+  .replace('<script src="config.js"></script>', '<script src="config.js?v=' + VER + '"></script>')
+  .replace('<script src="logos.js"></script>', '<script src="logos.js?v=' + VER + '"></script>'));
 fs.writeFileSync(path.join(OUT, 'logos.js'), logos);
 fs.writeFileSync(path.join(OUT, 'config.js'), config
   .replace("sampleDir: '../assets/sample/'", "sampleDir: 'assets/sample/'")
