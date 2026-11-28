@@ -4,23 +4,16 @@ const fs = require('fs');
 const path = require('path');
 
 const SETS = {
-  Gallery: { key: 'gal', anchor: 'gallerySec', note: '갤러리 배치 시안 (4칸 · 각 칸 사진은 차례로 바뀜). 5 는 지금 사이트에 적용된 매거진. 10~16 이 새 시안. 13 은 아래로 스크롤해야 움직입니다.', L: [
-    ['10', 'Stagger', 'NEW · 두 줄로, 오른쪽 줄이 반 칸 내려온 엇갈림. 둥근 모서리.'],
-    ['11', 'Circle', 'NEW · 큰 원 안의 사진 한 장 + 아래 작은 정사각 세 장.'],
-    ['12', 'Prints', 'NEW · 검정 바탕에 흰 테두리 인화지 네 장이 기울어져 겹친 콜라주.'],
-    ['13', 'Side Scroll', 'NEW · 섹션이 고정되고, 내려가는 만큼 사진이 옆으로 흘러감.'],
-    ['14', 'Editorial', 'NEW · 한 장씩 크게, 사진 아래 번호와 얇은 줄. 가로 · 세로 사진 번갈아.'],
-    ['15', 'Mat Frame', 'NEW · 버밀리언 바탕에 흰 매트 액자 2×2.'],
-    ['16', 'Arches', 'NEW · 위 · 아래로 둥근 아치 창 네 개.'],
-    ['1', 'Grid', '2×2 같은 크기.'],
-    ['2', 'Hero + Three', '큰 한 장 + 아래 정사각 세 장.'],
-    ['3', 'Film Strip', '검정 필름 위 3:2 네 컷.'],
-    ['4', 'Polaroids', '기울어진 폴라로이드 네 장.'],
-    ['5', 'Magazine', '지금 적용: 비대칭 네 칸 + 큰 번호 01~04.'],
-    ['6', 'Contact Sheet', '검정 밀착 인화지 + 붉은 그리스펜슬.'],
-    ['7', 'Swipe Cards', '옆으로 넘기는 둥근 카드.'],
-    ['8', 'Stacking', '스크롤하면 한 장씩 쌓임.'],
-    ['9', 'Vermilion Zigzag', '버밀리언 바탕 지그재그.']
+  'Gallery타이포': { key: 'gh', anchor: 'gallerySec', note: '필름 스트립(확정) 위 제목 글씨 시안. 3 은 지금 적용된 문장형.', L: [
+    ['3', 'Sentence', '지금: 작은 GALLERY + 함께 걸어온 계절의 장면들. (크게)'],
+    ['11', 'Edge Code', '필름 가장자리 인쇄처럼 ▸ 400TX GALLERY ▸ 2027 ▸ 04/17 (호박색 타자기 글씨) + 굵은 문장.'],
+    ['12', 'Sticker', 'Location · Contact 와 같은 버밀리언 스티커, 핀에 매달려 흔들림 + 굵은 문장.'],
+    ['13', 'Slate', '촬영 슬레이트(클래퍼보드): 줄무늬 띠 + SCENE 06 | GALLERY | TAKE 04.'],
+    ['14', 'Roll Caption', '타자기 ROLL 01 — GALLERY + 깜빡이는 커서.'],
+    ['15', 'Outline', '외곽선 대형 GALLERY 위에 굵은 문장.'],
+    ['16', 'Masking Tape', '작은 GALLERY + 마스킹 테이프에 쓴 문장.'],
+    ['17', 'Frame Count', '버밀리언 큰 숫자 04 + GALLERY · frames.'],
+    ['18', 'Center', '가운데 넓은 자간 GALLERY + 짧은 버밀리언 줄 + 문장.']
   ]}
 };
 

@@ -112,10 +112,10 @@ window.WEDDING = {
   // Invitation 레이아웃: '1' 포스터 스택 | '2' 세로 타이틀 | '3' 인포 그리드 | '4' 센터 포엠 | '5' 레터 카드 (루트 Invitation시안.html)
   invite: '15',  // 확정: 봉투에서 꺼내는 편지 (15안)
   // Gallery · Location · Contact 레이아웃 (루트 Gallery시안.html · Location시안.html · Contact시안.html)
-  gal: '5',     // 확정: 매거진
+  gal: '3',     // 확정: 필름 스트립
   loc: '8',     // 확정: 아이콘 목록 레이아웃
   locTone: 'night',   // 확정: 4안 색 (검정 섹션 · 어두운 지도 · 빛나는 핀)
-  gh: '3',      // 확정: Gallery 제목 = 한글 문장
+  gh: '3',      // Gallery 제목 (시안/Gallery타이포.html · 11~18 필름용)
   lh: 'sticker',   // 확정: Location · Contact 제목 = 버밀리언 스티커
   sa: '3',      // 확정: 스티커 등장 = 매달린 태그
   si: '5',      // 확정: 핀과 실에 매달려 흔들림
