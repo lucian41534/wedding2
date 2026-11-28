@@ -149,7 +149,7 @@
 
     /* ─── 인트로 ─── */
     .intro {
-      position: fixed; inset: 0; z-index: 120;
+      position: fixed; top: 0; bottom: 0; left: 50%; width: min(100vw, var(--max)); margin-left: calc(min(100vw, var(--max)) / -2); z-index: 120;   /* 메인 화면 폭만큼만 */
       display: grid; place-items: center;
       background: var(--ink); color: var(--on-ink);
       transition: opacity 1000ms ease, visibility 1000ms ease;
