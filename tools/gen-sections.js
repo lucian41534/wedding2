@@ -4,6 +4,21 @@ const fs = require('fs');
 const path = require('path');
 
 const SETS = {
+  '인트로': { key: 'intro', anchor: '', note: '사진이 들어가지 않는 인트로만 모았습니다. "다시 보기"로 처음부터 재생, 화면을 누르면 건너뜁니다. 지금 사이트는 4 셔터(사진).', L: [
+    ['13', 'Line Draw', 'NEW · JUN & YUNJI 를 버밀리언 선으로 그린 뒤 색이 채워짐.'],
+    ['14', 'Ticket Punch', 'NEW · 입장권이 미끄러져 들어오고 구멍이 톡 뚫림 (ADMIT TWO · 날짜 · 장소).'],
+    ['1', 'Current', '처음 버전: 로고 · We are getting married · JUN & YUNJI 가 차례로 떠오름.'],
+    ['2', 'Curtain', '위아래 버밀리언 판에 JUN / YUNJI, 판이 갈라지며 열림.'],
+    ['3', 'Date Roll', '16.10.2027 숫자가 슬롯처럼 굴러가 맞춰짐.'],
+    ['5', 'Stamp', '종이 바탕에 손그림 스탬프가 쾅.'],
+    ['6', 'Typewriter', '> we are getting married 를 한 글자씩 타자.'],
+    ['7', 'Bands', '버밀리언 · 흰 띠 세 줄이 엇갈려 흐르다 빠짐.'],
+    ['8', 'Iris', '가운데 점이 원으로 퍼지며 첫 화면이 열림.'],
+    ['9', 'Meet & Zoom', 'JUN 과 YUNJI 가 만나고 화면 속으로 줌.'],
+    ['10', 'Envelope', '버밀리언 봉투가 열리고 화면이 위로 올라감.'],
+    ['11', 'Film Leader', '흑백 필름 카운트다운 3 · 2 · 1 (갤러리 필름 스트립과 어울림).'],
+    ['12', 'Word Flash', 'WE / ARE / GETTING / MARRIED 가 화면을 꽉 채우며 바뀜.']
+  ]},
   'Gallery타이포': { key: 'gh', anchor: 'gallerySec', note: '필름 스트립(확정) 위 제목 글씨 시안. 3 은 지금 적용된 문장형.', L: [
     ['3', 'Sentence', '지금: 작은 GALLERY + 함께 걸어온 계절의 장면들. (크게)'],
     ['11', 'Edge Code', '필름 가장자리 인쇄처럼 ▸ 400TX GALLERY ▸ 2027 ▸ 04/17 (호박색 타자기 글씨) + 굵은 문장.'],
