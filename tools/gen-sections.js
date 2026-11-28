@@ -4,65 +4,43 @@ const fs = require('fs');
 const path = require('path');
 
 const SETS = {
-  Location: { key: 'loc', anchor: 'location', L: [
-    ['1', 'Index', '교통 안내를 왼쪽 항목 · 오른쪽 내용의 표처럼.'],
-    ['2', 'Overlap Card', '지도를 먼저 크게, 그 위로 장소 카드가 겹쳐 올라옴.'],
-    ['3', 'Document', 'A. 장소 · B. 지도 · C. 교통 으로 나눈 부록 문서.'],
-    ['4', 'Night', '검정 섹션, 어두운 지도와 빛나는 핀, 교통 2×2.'],
-    ['5', 'Accordion', '둥근 지도, 교통수단을 눌러 펼침.'],
-    ['6', 'Segmented', 'Subway · Bus · Parking · Tel 작은 탭.'],
-    ['7', 'Colophon', '가운데 작은 장소명, 얇은 액자 지도, 교통은 각주처럼.'],
-    ['8', 'Icon List', '교통수단 아이콘 목록 + 검정 알약 버튼.'],
-    ['9', 'Thumbnail', 'NEW · 정사각 지도 썸네일과 주소를 한 줄에 나란히, 교통은 두 단.'],
-    ['10', 'Mini Ticket', 'NEW · 날짜 · 시간 · 층(B1)을 점선으로 나눈 작은 티켓 줄.'],
-    ['11', 'Glass Card', 'NEW · 세로로 긴 지도 오른쪽 아래에 흐린 유리 정보 카드.'],
-    ['12', 'Vermilion', 'NEW · 버밀리언 섹션에 흰 글씨, 흰 테두리 지도.'],
-    ['13', 'Envelope Address', 'NEW · 봉투 주소란처럼 To. 와 밑줄, 우표 자리.'],
-    ['14', 'Swipe Steps', 'NEW · 교통 안내를 01~04 카드로 옆으로 넘김.'],
-    ['15', 'Side Label', 'NEW · 왼쪽에 세로로 선 작은 LOCATION 라벨, 오른쪽 본문.'],
-    ['16', 'Bento', 'NEW · 둥근 칸들로 나눈 벤토 그리드 (장소 · 지도 · 버튼 · 교통).']
+  '인트로': { key: 'intro', anchor: '', note: '메인 첫 화면 전에 뜨는 인트로. 각 화면의 "다시 보기"로 처음부터 재생합니다. 화면을 누르면 건너뜁니다.', L: [
+    ['1', 'Current', '지금: 검정 바탕에 로고 · We are getting married · JUN & YUNJI 가 차례로 떠오름.'],
+    ['2', 'Curtain', '위아래 버밀리언 판에 JUN / YUNJI 가 양옆에서 밀려오고, 판이 위아래로 갈라지며 첫 화면이 열림.'],
+    ['3', 'Date Roll', '16.10.2027 숫자가 슬롯처럼 굴러가 맞춰지고, 화면이 위로 걷힘.'],
+    ['4', 'Shutter', '사진이 찰칵찰칵 플래시와 함께 넘어가다 마지막 컷에 이름.'],
+    ['5', 'Stamp', '종이 바탕에 손그림 스탬프가 쾅 찍히고 잉크 원이 퍼짐.'],
+    ['6', 'Typewriter', '> we are getting married 를 한 글자씩 타자.'],
+    ['7', 'Bands', '버밀리언 · 흰 띠 세 줄이 엇갈려 흐르다 양옆으로 빠짐.'],
+    ['8', 'Iris', '가운데 버밀리언 점이 원으로 퍼지며 뒤의 첫 화면이 열림.'],
+    ['9', 'Meet & Zoom', 'JUN 과 YUNJI 가 양쪽에서 만나고 & 가 떨어진 뒤, 화면 속으로 확 줌.'],
+    ['10', 'Envelope', '버밀리언 봉투의 스탬프가 떨어지고 덮개가 열린 뒤 화면이 위로 올라감.'],
+    ['11', 'Film Leader', '흑백 필름 카운트다운 3 · 2 · 1 → A film by JUN & YUNJI.'],
+    ['12', 'Word Flash', 'WE / ARE / GETTING / MARRIED 가 화면을 꽉 채우며 빠르게 바뀜.']
   ]},
-  'Gallery타이포': { key: 'gh', anchor: 'gallerySec', note: '매거진 4칸은 그대로, 맨 위 Gallery 제목 글씨만 바꾼 시안.', L: [
-    ['1', 'Mega', '지금: 화면을 채우는 대형 Gallery 가 사진에 겹침.'],
-    ['2', 'Appendix', '06 — GALLERY 작은 라벨 + 오른쪽 문구 (Location · Contact 와 같은 결).'],
-    ['3', '문장', '작은 GALLERY 아래 "함께 걸어온 계절의 장면들." 을 얇은 명조로 크게.'],
-    ['4', 'Anton Line', 'Anton GALLERY 한 줄 + 오른쪽 사진 장수, 아래 굵은 줄.'],
-    ['5', 'Vertical', '그리드 왼쪽에 세로로 선 GALLERY.'],
-    ['6', 'Outline', '사진 뒤로 비치는 외곽선 대형 GALLERY.'],
-    ['7', 'Ticker', '검정 띠 위로 GALLERY ✺ 가 계속 흐름.'],
-    ['8', 'Center Serif', '가운데 명조 Gallery + 짧은 버밀리언 줄 + 문구.'],
-    ['9', 'Contents', '목차처럼 GALLERY ———— p. 06.'],
-    ['10', 'Sticker', '살짝 기운 버밀리언 띠지 GALLERY + 문구.']
+  '푸터': { key: 'ft', anchor: '', note: '마지막 칸(사진 · 문구 · 링크 복사). 화면은 페이지 맨 아래에서 시작합니다.', L: [
+    ['1', 'Billboard', '지금: 사진 두 장 사이 JUN / YUNJI + One day. One promise. Forever. 큰 글씨.'],
+    ['2', 'Thank You', '작은 버밀리언 THANK YOU 스티커 + 함께해 주셔서 고맙습니다.'],
+    ['3', 'One Photo', '사진 한 장을 꽉 채우고 그 위에 마무리 문구.'],
+    ['4', 'Polaroids', '기울어진 폴라로이드 두 장 + 명조 문구.'],
+    ['5', 'See You There', '버밀리언 바탕 SEE YOU THERE + 날짜 · 시간.'],
+    ['6', 'Credits', '영화 크레딧처럼 Groom · Bride · Date · Venue → The end (스크롤하면 올라옴).'],
+    ['7', 'Stamp', '손그림 스탬프 + 감사합니다 + with love.'],
+    ['8', 'Ticker', '버밀리언 띠에 THANK YOU ✺ SEE YOU ON 2027.10.16 이 흐름.'],
+    ['9', 'Ticket Stub', '절취선 있는 입장권 꼬리표 (ADMIT TWO · 날짜 · 시간 · 장소).'],
+    ['10', 'Photo Booth', '흰 테두리 포토부스 스트립에 사진 두 장 + 이름.']
   ]},
-  'Location타이포': { key: 'lh', anchor: 'location', note: '레이아웃 8 + 4안 색은 그대로, 맨 위 LOCATION · 오시는 길 · 엘뷔하우스 글씨만 바꾼 시안.', L: [
-    ['1', 'Label', '지금: 07 — LOCATION 작은 버밀리언 라벨 + 오른쪽 오시는 길, 엘뷔하우스 20px.'],
-    ['2', '오시는 길', '작은 LOCATION 아래 얇은 명조 "오시는 길" 을 크게, 장소명은 — 엘뷔하우스.'],
-    ['3', 'Anton Block', '07 LOCATION 을 Anton 대문자로 조금 크게, 장소명 굵게.'],
-    ['4', 'Centered', '양옆 줄 사이 가운데 LOCATION, 아래 오시는 길, 장소명 넓은 자간 가운데.'],
-    ['5', 'Big Number', '버밀리언 큰 번호 07 옆에 LOCATION / 오시는 길 두 줄.'],
-    ['6', 'Venue Hero', '머리는 한 줄 작게, 엘뷔하우스를 크고 얇게.'],
-    ['7', 'Highlighter', '소문자 07. location, 엘뷔하우스에 버밀리언 형광펜 밑줄.'],
-    ['8', 'Pill + Pin', '외곽선 알약 LOCATION + 오시는 길, 장소명 앞 빛나는 핀 점.'],
-    ['9', 'Typewriter', '[07] LOCATION 타자기 글씨, 장소명 뒤 깜빡이는 커서.'],
-    ['10', 'Wide Tracking', '아주 넓은 자간의 얇은 글씨, 아래 줄.']
-  ]},
-  Contact: { key: 'con', anchor: 'contact', L: [
-    ['1', 'Directory', '한 줄 연락처 + 아래 계좌 모아보기.'],
-    ['2', 'Two Cards', '신랑 · 신부 작은 카드 두 장 + 계좌 모아보기.'],
-    ['3', 'Segmented', '신랑측 / 신부측 탭, 계좌가 바로 보임.'],
-    ['4', 'Leaders', '밝은 종이 바탕, 이름 ···· 번호 점선.'],
-    ['5', 'Folded', '두 줄만, 누르면 번호와 계좌가 펼쳐짐.'],
-    ['6', 'Receipt', '작은 영수증.'],
-    ['7', 'Footer', '두 단의 작은 글씨, 밑줄 링크.'],
-    ['8', 'Gift Chips', '계좌는 봉투 종이 질감의 버밀리언 칩.'],
-    ['9', 'Bento', 'NEW · 둥근 칸 두 개에 연락처와 계좌를 함께.'],
-    ['10', 'Sentence', 'NEW · "신랑 현준에게 전화 · 문자" 문장처럼 읽히는 밑줄 링크.'],
-    ['11', 'Vermilion', 'NEW · 버밀리언 섹션에 흰 글씨.'],
-    ['12', 'Initial', 'NEW · 이름 끝 글자를 넣은 버밀리언 원 + 번호.'],
-    ['13', 'Table', 'NEW · 구분 · 이름 · 연락 칸으로 나눈 표.'],
-    ['14', 'Bottom Sheet', 'NEW · 신랑측 / 신부측 버튼 두 개, 누르면 아래에서 연락처·계좌 창이 올라옴.'],
-    ['15', 'Postcards', 'NEW · 살짝 기운 작은 엽서 두 장.'],
-    ['16', 'Library Card', 'NEW · 줄 쳐진 도서 대출카드에 타자기 글씨.']
+  '스티커애니': { key: 'sa', anchor: 'location', note: 'Location · Contact 제목 스티커가 화면에 들어올 때의 움직임. 각 화면을 살짝 위로 올렸다 내리면 Contact 스티커도 볼 수 있습니다.', L: [
+    ['1', 'Slap', '크게 날아와 탁 붙으며 튕김.'],
+    ['2', 'Smooth On', '손으로 문질러 붙이듯 왼쪽부터 드러나며 들뜬 끝이 눌림.'],
+    ['3', 'Hanging Tag', '왼쪽 위를 축으로 매달린 태그처럼 흔들리다 멈춤.'],
+    ['4', 'Drop & Press', '위에서 떨어져 꾹 눌리며 그림자가 줄어듦.'],
+    ['5', 'Slide In', '옆에서 미끄러져 들어와 기울어진 채 걸림.'],
+    ['6', 'Scroll Turn', '스크롤하는 만큼 천천히 돌아가고 밀림.'],
+    ['7', 'Breeze', '톡 붙은 뒤 바람에 살랑이듯 계속 흔들림.'],
+    ['8', 'Flip Down', '위쪽을 축으로 넘어오며 붙음.'],
+    ['9', 'Jelly', '말랑하게 눌렸다 늘어나며 자리 잡음.'],
+    ['10', 'Glint', '붙은 뒤 광택이 반짝 지나감 (몇 초마다).']
   ]}
 };
 
@@ -70,7 +48,7 @@ module.exports = function ({ OUT }) {
   const dir = path.join(OUT, '시안');
   fs.mkdirSync(dir, { recursive: true });
   Object.entries(SETS).forEach(([name, S]) => {
-    const src = (n) => `../index.html?${S.key}=${n}&nointro=1#${S.anchor}`;
+    const src = (n) => S.key === 'intro' ? `../index.html?intro=${n}` : S.key === 'ft' ? `../index.html?ft=${n}&nointro=1#end` : `../index.html?${S.key}=${n}&nointro=1#${S.anchor}`;
     fs.writeFileSync(path.join(dir, name + '.html'), `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${name} 시안</title>
@@ -85,15 +63,16 @@ module.exports = function ({ OUT }) {
   iframe { width: 375px; height: 760px; border: 0; border-radius: 26px; background: #F2F1EE; box-shadow: 0 0 0 8px #222; }
   h2 { font-size: 14px; font-weight: 600; margin: 20px 0 6px; } p { font-size: 13px; color: rgba(242,241,238,.6); margin: 0 0 10px; line-height: 1.6; }
   a { color: #F2F1EE; font-size: 12px; }
+  button { background: none; border: 1px solid rgba(242,241,238,.5); color: #F2F1EE; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 </style></head>
 <body><header><h1>${name.toUpperCase()} · ${S.L.length}</h1><p>${S.note || '작은 머리 · 작은 글씨의 부록 스타일. 9~16 이 새 시안입니다.'} 화면은 해당 섹션 위치에서 시작합니다.</p>
-<nav><a href="${encodeURI('Gallery타이포.html')}">Gallery 타이포</a><a href="${encodeURI('Location타이포.html')}">Location 타이포</a><a href="Location.html">Location</a><a href="Contact.html">Contact</a><a href="${encodeURI('한글폰트.html')}">한글 폰트</a></nav></header>
-<main>${(S.key === 'lh' || S.key === 'gh' ? S.L : S.L.slice().reverse()).map(([n, t, mood]) => `
+</header>
+<main>${S.L.map(([n, t, mood]) => `
   <article>
     <iframe src="${src(n)}" title="${t}" loading="lazy"></iframe>
     <h2>${n} · ${t}</h2>
     <p>${mood}</p>
-    <a href="${src(n)}" target="_blank">새 창으로 열기 →</a>
+    <a href="${src(n)}" target="_blank">새 창으로 열기 →</a> &nbsp; <button type="button" onclick="this.parentNode.querySelector('iframe').contentWindow.location.reload()">다시 보기</button>
   </article>`).join('')}
 </main></body></html>`);
   });

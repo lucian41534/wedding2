@@ -115,8 +115,9 @@ window.WEDDING = {
   gal: '5',     // 확정: 매거진
   loc: '8',     // 확정: 아이콘 목록 레이아웃
   locTone: 'night',   // 확정: 4안 색 (검정 섹션 · 어두운 지도 · 빛나는 핀)
-  gh: '1',      // Gallery 제목 타이포 (시안/Gallery타이포.html)
-  lh: '1',      // Location 머리 · 장소명 타이포 (시안/Location타이포.html)
+  gh: '3',      // 확정: Gallery 제목 = 한글 문장
+  lh: 'sticker',   // 확정: Location · Contact 제목 = 버밀리언 스티커
+  sa: '1',      // 스티커 등장 애니메이션 (시안/스티커애니.html)
   con: '8',     // 확정: 봉투 종이 칩
   fab: '7',     // 확정: 티켓 (오시는 길)
   badge: '3',   // 확정: 버밀리언
@@ -136,5 +137,7 @@ window.WEDDING = {
   closingStamp: 'logo/doodle-stamp.png',   // 마지막 빌보드 모서리 스탬프 (끄려면 '')
   symbolMs: 2400,
   closingTag: 'One day.<br>One promise.<br>Forever.',
+  ft: '1',      // 푸터(마지막 칸) 시안 (시안/푸터.html)
+  intro: '1',   // 인트로 시안 (시안/인트로.html)
   introMs: 2600
 };
