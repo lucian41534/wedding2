@@ -115,7 +115,8 @@ window.WEDDING = {
   gal: '3',     // 확정: 필름 스트립
   loc: '8',     // 확정: 아이콘 목록 레이아웃
   locTone: 'night',   // 확정: 4안 색 (검정 섹션 · 어두운 지도 · 빛나는 핀)
-  gh: '3',      // Gallery 제목 (시안/Gallery타이포.html · 11~18 필름용)
+  gh: '12',     // 확정: Gallery 제목 = 버밀리언 스티커 (핀에 매달림)
+  typeText: false,   // Invitation 아래 섹션 글자 타입인 효과 끔 (15안 편지 속 글자는 유지)
   lh: 'sticker',   // 확정: Location · Contact 제목 = 버밀리언 스티커
   sa: '3',      // 확정: 스티커 등장 = 매달린 태그
   si: '5',      // 확정: 핀과 실에 매달려 흔들림

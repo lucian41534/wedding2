@@ -18,17 +18,6 @@ const SETS = {
     ['10', 'Envelope', '버밀리언 봉투가 열리고 화면이 위로 올라감.'],
     ['11', 'Film Leader', '흑백 필름 카운트다운 3 · 2 · 1 (갤러리 필름 스트립과 어울림).'],
     ['12', 'Word Flash', 'WE / ARE / GETTING / MARRIED 가 화면을 꽉 채우며 바뀜.']
-  ]},
-  'Gallery타이포': { key: 'gh', anchor: 'gallerySec', note: '필름 스트립(확정) 위 제목 글씨 시안. 3 은 지금 적용된 문장형.', L: [
-    ['3', 'Sentence', '지금: 작은 GALLERY + 함께 걸어온 계절의 장면들. (크게)'],
-    ['11', 'Edge Code', '필름 가장자리 인쇄처럼 ▸ 400TX GALLERY ▸ 2027 ▸ 04/17 (호박색 타자기 글씨) + 굵은 문장.'],
-    ['12', 'Sticker', 'Location · Contact 와 같은 버밀리언 스티커, 핀에 매달려 흔들림 + 굵은 문장.'],
-    ['13', 'Slate', '촬영 슬레이트(클래퍼보드): 줄무늬 띠 + SCENE 06 | GALLERY | TAKE 04.'],
-    ['14', 'Roll Caption', '타자기 ROLL 01 — GALLERY + 깜빡이는 커서.'],
-    ['15', 'Outline', '외곽선 대형 GALLERY 위에 굵은 문장.'],
-    ['16', 'Masking Tape', '작은 GALLERY + 마스킹 테이프에 쓴 문장.'],
-    ['17', 'Frame Count', '버밀리언 큰 숫자 04 + GALLERY · frames.'],
-    ['18', 'Center', '가운데 넓은 자간 GALLERY + 짧은 버밀리언 줄 + 문장.']
   ]}
 };
 

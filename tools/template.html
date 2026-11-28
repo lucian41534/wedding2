@@ -2651,6 +2651,15 @@
           var sio = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.querySelector('h2').classList.add('on'); sio.unobserve(e.target); } }); }, { threshold: 0.6 });
           stks.forEach(function (h) { sio.observe(h.parentNode); });
           stks.forEach(function (h) { h.addEventListener('animationend', function (e) { if (e.animationName === 'stkSwing') h.classList.add('done'); }); });
+          // 보조: 스크롤할 때 위치로도 확인 (관찰자가 늦거나 동작하지 않는 환경 대비)
+          window.__stkCheck = function (vh) {
+            stks.forEach(function (h) {
+              if (h.classList.contains('on')) return;
+              var r = h.parentNode.getBoundingClientRect();
+              if (r.top < vh * 0.88 && r.bottom > 0) h.classList.add('on');
+            });
+          };
+          window.__stkCheck(innerHeight);
           if (B.si === '4' || B.si === '9') (function () {
             var ang = 0, vel = 0, lastY = scrollY, run = false;
             function step() {
@@ -3048,6 +3057,7 @@
           ivs.style.opacity = (fi * fi * (3 - 2 * fi)).toFixed(3); }
       } else { heroEl.style.opacity = ''; var ivs0 = $('#invitation'); if (ivs0) ivs0.style.opacity = ''; }
       envMotion(vh);
+      if (window.__stkCheck) window.__stkCheck(vh);
       if (flipCard) {
         var fr = flipSec.getBoundingClientRect();
         var fp = Math.min(Math.max((-fr.top - vh * 0.05) / (vh * 0.8), 0), 1);   // 카드가 고정된 뒤부터 뒤집힘
